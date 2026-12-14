@@ -500,7 +500,8 @@ class _KitchenScreenState extends State<KitchenScreen>
                       !wide && (constraints.maxHeight < 520 || scale > 1.3);
                   final timers = AnimatedBuilder(
                     animation: _kitchen,
-                    builder: (context, _) => _timerPanel(compact: compact),
+                    builder: (context, _) =>
+                        _timerPanel(compact: compact, wide: wide),
                   );
                   final recipes = KitchenScope(
                     controller: _kitchen,
@@ -535,9 +536,12 @@ class _KitchenScreenState extends State<KitchenScreen>
                     children: [
                       ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: constraints.maxHeight * .62,
+                          maxHeight: constraints.maxHeight * .48,
                         ),
-                        child: SingleChildScrollView(child: timers),
+                        child: SingleChildScrollView(
+                          key: const Key('compact_kitchen_timer_panel'),
+                          child: timers,
+                        ),
                       ),
                       const Divider(height: 1),
                       Expanded(child: recipes),
@@ -552,11 +556,22 @@ class _KitchenScreenState extends State<KitchenScreen>
     ),
   );
 
-  Widget _timerPanel({required bool compact}) {
+  Widget _timerPanel({required bool compact, required bool wide}) {
     final time = DateTime.now();
     final clock =
         '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
     final selected = _selectedTimer;
+    final otherFinished = _displayTimers
+        .where(
+          (timer) =>
+              timer.id != selected?.id &&
+              timer.state == KitchenTimerState.finished &&
+              !timer.isFinishedAcknowledged,
+        )
+        .firstOrNull;
+    final awaitingAcknowledgement =
+        selected?.state == KitchenTimerState.finished &&
+        selected?.isFinishedAcknowledged == false;
     final remaining =
         selected?.remainingAt(now: _device.now()) ?? Duration.zero;
     final seconds = (remaining.inMilliseconds / 1000).ceil();
@@ -606,10 +621,14 @@ class _KitchenScreenState extends State<KitchenScreen>
                       display,
                       key: const Key('main_timer_digits'),
                       style: TextStyle(
-                        fontSize: compact ? 70 : 96,
+                        fontSize: wide
+                            ? 96
+                            : (awaitingAcknowledgement ? 56 : 32),
                         fontWeight: FontWeight.w800,
-                        letterSpacing: -3,
-                        color: RecipeTheme.ink,
+                        letterSpacing: wide ? -3 : -1,
+                        color: awaitingAcknowledgement
+                            ? Theme.of(context).colorScheme.error
+                            : RecipeTheme.ink,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
@@ -683,10 +702,16 @@ class _KitchenScreenState extends State<KitchenScreen>
               ),
             ],
           ),
+          if (!wide && otherFinished != null)
+            TextButton(
+              onPressed: () =>
+                  setState(() => _selectedTimerId = otherFinished.id),
+              child: Text('終了：${otherFinished.name}を確認'),
+            ),
           for (final timer
               in _displayTimers
                   .where((timer) => timer.id != selected?.id)
-                  .take(compact ? 1 : 2))
+                  .take(wide ? 2 : 0))
             ListTile(
               dense: true,
               title: Text(timer.name),

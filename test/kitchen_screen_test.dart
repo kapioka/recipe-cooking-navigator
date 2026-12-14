@@ -90,6 +90,19 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(
           tester
+              .getSize(find.byKey(const Key('compact_kitchen_timer_panel')))
+              .height,
+          lessThan(400),
+        );
+        expect(
+          tester
+              .widget<Text>(find.byKey(const Key('main_timer_digits')))
+              .style!
+              .fontSize,
+          32,
+        );
+        expect(
+          tester
               .widget<OutlinedButton>(find.byKey(const Key('timer_preset_10m')))
               .onPressed,
           isNotNull,
