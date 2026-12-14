@@ -562,10 +562,12 @@ class _KitchenScreenState extends State<KitchenScreen>
         '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
     final selected = _selectedTimer;
     final otherFinished = _displayTimers
-        .where((timer) =>
-            timer.id != selected?.id &&
-            timer.state == KitchenTimerState.finished &&
-            !timer.isFinishedAcknowledged)
+        .where(
+          (timer) =>
+              timer.id != selected?.id &&
+              timer.state == KitchenTimerState.finished &&
+              !timer.isFinishedAcknowledged,
+        )
         .firstOrNull;
     final awaitingAcknowledgement =
         selected?.state == KitchenTimerState.finished &&
@@ -619,7 +621,9 @@ class _KitchenScreenState extends State<KitchenScreen>
                       display,
                       key: const Key('main_timer_digits'),
                       style: TextStyle(
-                        fontSize: wide ? 96 : (awaitingAcknowledgement ? 56 : 32),
+                        fontSize: wide
+                            ? 96
+                            : (awaitingAcknowledgement ? 56 : 32),
                         fontWeight: FontWeight.w800,
                         letterSpacing: wide ? -3 : -1,
                         color: awaitingAcknowledgement
