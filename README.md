@@ -10,6 +10,8 @@ Android用APKは[GitHub Release](https://github.com/kapioka/recipe-cooking-navig
 
 ChatGPT側で対応Recipeを生成するための公開Packageは、[Recipe Cooking Navigator — ChatGPT Project Package](https://github.com/kapioka/ai-prompt-library/tree/main/prompts/food-drink/recipe-cooking-navigator)で配布しています。
 
+**まず取り込みを試す**: [配布版向けサンプル（豚の生姜焼き・2人分）](https://github.com/kapioka/recipe-cooking-navigator/blob/v0.2.1/examples/recipe-example.json)を保存するか本文をコピーし、アプリの取り込みでプレビューを開きます。配布版はRecipe / Feedback **v2** 専用です。旧v1を取り込めない場合は、版番号を変更せず対応プロンプトで再作成してください。
+
 ## 目的
 
 通常のレシピは読み物としては分かりやすくても、調理中には「分量確認のため前へ戻る」「次工程が見えず準備が遅れる」「器具の使い回しや並行作業を判断しづらい」「手が汚れてスマートフォンへ触れない」「画面が消える」「作った後の感想が次回へ残らない」といった摩擦があります。
