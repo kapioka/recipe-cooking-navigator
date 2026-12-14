@@ -2,15 +2,15 @@
 
 ChatGPTなどで生成した構造化レシピをスマートフォンへ取り込み、調理前の全体把握、ハンズフリー調理、調理後評価、ChatGPTによる再改善までを一続きで支援することを目指す公開プロジェクトです。
 
-> Status: Android開発版 `0.2.6 (8)` / 配布中のGitHub Releaseは `0.2.1`
+最新版の署名済みAndroid用APKは[GitHub Releases](https://github.com/kapioka/recipe-cooking-navigator/releases/latest)からダウンロードできます。
 
-開発版には、生成失敗時の明示的な作り直し、受信状況表示、下準備からの画面点灯、評価なしのレシピ共有、コツ・失敗対策の別表示を含みます。検証結果と残作業は[最新版ソースと公開範囲](docs/plans/github-publication-2026-10-31.md)を参照してください。
+### v0.2.7の変更
 
-Android用APKは[GitHub Release](https://github.com/kapioka/recipe-cooking-navigator/releases/tag/v0.2.1)からダウンロードできます。
+スマートフォンの調理画面を優先し、通常のタイマーは小さく、終了したタイマーは大きく強調します。受信失敗時の作り直し、評価なしのレシピ共有、下準備の点灯、コツ・失敗対策の別表示も含みます。[変更点と更新方法](docs/releases/0.2.7.md)
 
 ChatGPT側で対応Recipeを生成するための公開Packageは、[Recipe Cooking Navigator — ChatGPT Project Package](https://github.com/kapioka/ai-prompt-library/tree/main/prompts/food-drink/recipe-cooking-navigator)で配布しています。
 
-**まず取り込みを試す**: [配布版向けサンプル（豚の生姜焼き・2人分）](https://github.com/kapioka/recipe-cooking-navigator/blob/v0.2.1/examples/recipe-example.json)を保存するか本文をコピーし、アプリの取り込みでプレビューを開きます。配布版はRecipe / Feedback **v2** 専用です。旧v1を取り込めない場合は、版番号を変更せず対応プロンプトで再作成してください。
+**まず取り込みを試す**: [配布版向けサンプル（豚の生姜焼き・2人分）](https://github.com/kapioka/recipe-cooking-navigator/blob/main/examples/recipe-example.json)を保存するか本文をコピーし、アプリの取り込みでプレビューを開きます。配布版はRecipe / Feedback **v2** 専用です。旧v1を取り込めない場合は、版番号を変更せず対応プロンプトで再作成してください。
 
 ## 目的
 
@@ -214,7 +214,7 @@ Recipe Cooking Navigatorは以下を行いません。
 
 FlutterによるAndroid版を実装済みです。現行版はRecipe / Feedback Schema v2に対応し、人数変更、Version履歴、調理後評価・Feedback共有・改善依頼、Kitchen、料理の好みの記録を実装しています。公開ChatGPT Project Packageのv2契約を照合した正式署名APKを配布します。
 
-Sign in with ChatGPTは本体へ統合済みで、Pixel 10aで認証、レシピ生成、確認・保存を確認しています。PoCは開発用の独立プロジェクトとして残していますが、本体の利用に別のPoCアプリは不要です。今回の画面更新はunit / widget tests、静的解析、正式署名buildで検証しています。写真選択・切り抜き・一覧への反映も利用者と実機で確認しました。各画面の最終的な見た目と写真表示の微調整は、利用者による確認が残っています。
+Sign in with ChatGPTは本体へ統合済みで、Pixel 10aで認証、レシピ生成、確認・保存を確認しています。PoCは開発用の独立プロジェクトとして残していますが、本体の利用に別のPoCアプリは不要です。今回の検証範囲はGitHub Releaseの本文を参照してください。写真選択・切り抜き・一覧への反映も利用者と実機で確認しました。各画面の最終的な見た目と写真表示の微調整は、利用者による確認が残っています。
 
 SNS共有素材、ファイルによるバックアップ、iOS版は未実装です。調理雑音下での音声認識精度、TalkBack、長時間点灯、Kitchenの背景動作、Profileの実運用は未確認です。
 
